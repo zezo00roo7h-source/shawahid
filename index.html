@@ -1791,7 +1791,7 @@ function renderHome(){
       </button>`}).join("")}
       <button class="tile add" data-a="addel">${svg(IC.plus)}<span>إضافة عنصر</span></button>
     </div>
-    <p class="ver">الإصدار 19</p>
+    <p class="ver">الإصدار 20</p>
   </div>`;
 }
 $("#home").addEventListener("click",e=>{
@@ -2064,7 +2064,7 @@ function backupSheet(){
       try{const o=JSON.parse(await f.text());if(o.app!=="shawahid"||!Array.isArray(o.evs))throw 0;if(o.kind&&(o.kind==="file")!==isFile()){toast(o.kind==="file"?"هذه الشواهد لملف الإنجاز. افتحه أولا ثم استوردها":"هذه الشواهد لملفي. افتحه أولا ثم استوردها");return}if(o.s&&(o.s.base===false)!==isFile()){toast(isFile()?"هذه النسخة لملف الشواهد. افتح ملفي أولا":"هذه النسخة لملف الإنجاز. افتح ملف الإنجاز أولا");return}let n=0;
         for(const x of o.evs){if(evs.some(v=>v.id===x.id)||others.some(v=>v.id===x.id))continue;const v={id:x.id,el:x.el,cap:x.cap||"",ts:x.ts,blob:d2b(x.data),pf:P.cur};if(await dbPut(v)){evs.push(v);n++}}
         if(o.s){S=Object.assign({},DEF,o.s,{seeded:true});saveS();applyTheme()}
-        if(o.set&&typeof o.set==="object"){["intro","verse","vision","mission","qual","spec","goals","goalRating","title","role","pages","gradYear","startDate","email","jobTitle","outro","deputy","deputyLabel"].forEach(k=>{if(k in o.set)S[k]=o.set[k]});saveS()}
+        if(o.set&&typeof o.set==="object"){["intro","verse","vision","mission","qual","spec","goals","goalRating","title","role","pages","gradYear","startDate","email","jobTitle","outro","deputy","deputyLabel","principal","school","admin","subject","name","year"].forEach(k=>{if(k in o.set)S[k]=o.set[k]});saveS()}
         if(o.links&&typeof o.links==="object"){S.links=Object.assign({},S.links,o.links);if(o.link)S.link=o.link;saveS()}
         back();renderHome();toast(o.s?"تم استرجاع "+n+" من الشواهد":o.set?"تم تحديث صفحات الملف":"تمت إضافة "+n+" من الشواهد"+(o.links?" وروابط الباركود":""))}
       catch(_){toast("الملف غير صالح. اختر ملف النسخة الاحتياطية الصحيح")}}})}

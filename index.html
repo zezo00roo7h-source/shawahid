@@ -262,11 +262,24 @@ img{max-width:100%}
   .gtot{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
   .gtot div{background:var(--p-deep);color:#fff;border-radius:5mm;padding:5mm 6mm;display:flex;align-items:center;justify-content:space-between;gap:4mm;font-size:11pt}
   .gtot b{font-family:var(--display);font-size:20pt;color:var(--p-acc)}
+  .ixf{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm}
+  .ixf div{display:flex;justify-content:space-between;align-items:center;background:var(--p-tint);border-radius:99mm;padding:1.8mm 5mm;font-size:10.5pt;font-weight:600}
+  .ixf b{font-family:var(--display);color:var(--p-deep)}
+  .lead{margin:0;font-size:12pt;line-height:2;color:#3d4f49}
+  .nl{display:flex;flex-direction:column;gap:2.6mm}
+  .ni{display:flex;gap:4mm;align-items:flex-start;border-bottom:.3mm dashed var(--p-dash);padding-bottom:2.4mm}
+  .ni span{flex:none;width:8mm;height:8mm;border-radius:2.5mm;background:var(--p-deep);color:var(--p-acc);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:10.5pt;margin-top:.8mm}
+  .ni p{margin:0;font-size:11.5pt;line-height:1.85;text-align:justify}
+  .ni b{color:var(--p-deep)}
+  .art{display:flex;flex-direction:column;gap:3.5mm}
+  .ar{border-inline-start:1.6mm solid var(--p-acc);background:var(--p-tint2);border-radius:3mm;padding:3mm 5mm}
+  .ar h4{margin:0 0 1mm;font-family:var(--display);font-size:12pt;color:var(--p-deep)}
+  .ar p{margin:0;font-size:10.8pt;line-height:1.8;text-align:justify}
   /* index */
   .ix-h,.ix-r{display:flex;align-items:center;gap:4mm}
   .ix-h{font-size:9pt;color:#5B6F68;font-weight:600;padding-bottom:2mm;border-bottom:.6mm solid var(--p-deep)}
-  .ix-r{padding:3.1mm 0;border-bottom:.3mm dashed var(--p-dash)}
-  .ix-n{flex:none;width:10mm;height:10mm;border-radius:3mm;background:var(--p-deep);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:11pt}
+  .ix-r{padding:1.7mm 0;border-bottom:.3mm dashed var(--p-dash)}
+  .ix-n{flex:none;width:8mm;height:8mm;border-radius:3mm;background:var(--p-deep);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:11pt}
   .ix-t{flex:1;font-size:12.5pt;font-weight:600;line-height:1.5}
   .ix-w{flex:none;width:16mm;text-align:center;font-size:10pt;color:#5B6F68}
   .ix-c{flex:none;width:24mm;text-align:center}
@@ -1755,7 +1768,7 @@ function renderHome(){
       </button>`}).join("")}
       <button class="tile add" data-a="addel">${svg(IC.plus)}<span>إضافة عنصر</span></button>
     </div>
-    <p class="ver">الإصدار 16</p>
+    <p class="ver">الإصدار 17</p>
   </div>`;
 }
 $("#home").addEventListener("click",e=>{
@@ -1933,7 +1946,7 @@ function buildPrint(onlyId){
   const qm=full&&S.mode==="qr";
   const targets=(onlyId!=null?els.filter(e=>e.id===onlyId):els).filter(e=>ofEl(e.id).length||(qm&&linkOf(e.id)));
   if(!targets.length){$("#printRoot").innerHTML="";return 0}
-  const hasVM=!!(S.vision||S.mission),hasG=!!(S.goals&&S.goals.length);const F=qm?2:4+(hasVM?1:0)+(hasG?1:0);const LT=["أ","ب","ج","د","هـ","و"];let li=0;
+  const hasVM=!!(S.vision||S.mission),hasG=!!(S.goals&&S.goals.length);const F=qm?2:2+1+(hasVM?1:0)+(S.pages||[]).length+1+(hasG?1:0);const LT=["أ","ب","ج","د","هـ","و","ز","ح","ط","ي"];let li=0;
   let pn=full?F+1:1;const start={};
   if(!qm)for(const e of targets){start[e.id]=pn;pn+=1+Math.ceil(ofEl(e.id).length/per)}
   const today=hijri(Date.now());const tw=(S.title||"الملف").trim().split(/\s+/),tk=tw.length<=2?1:2;const TL=[tw.slice(0,tk).join(" "),tw.slice(tk).join(" ")];
@@ -1957,24 +1970,28 @@ function buildPrint(onlyId){
         <div><div class="lb">${esc(S.bossLabel)}</div><div class="vl">${esc(S.principal||"....................")}</div></div>
         </div>${qr?`<div class="qr-box">${qr}<span>امسح الباركود لفتح النسخة الإلكترونية</span></div>`:""}</div>
       <div class="cv-foot">${esc(today)}</div></section>`;
-    if(!qm){const dc=(k,v,w)=>`<div class="dc${w?" w":""}"><div class="lb">${k}</div><div class="vl">${esc(v||"-")}</div></div>`;
-    pages+=page(LT[li++],"بيانات "+esc(S.role),`
-      <div class="stats3"><div class="st"><b>${evs.length}</b><span>إجمالي الشواهد</span></div><div class="st"><b>${targets.length}</b><span>عناصر موثقة</span></div><div class="st"><b>${els.length}</b><span>${NOUN()}</span></div></div>
-      <h3 class="sec">البيانات الأساسية</h3>
-      <div class="cards">${dc("الاسم",S.name,1)}${dc(esc(S.subLabel),S.subject)}${dc("العام الدراسي",S.year)}${dc("المدرسة",S.school,1)}${dc("إدارة التعليم",S.admin,1)}${S.qual?dc("المؤهل التعليمي",S.qual):""}${S.spec?dc("التخصص",S.spec):""}${dc(esc(S.bossLabel),S.principal)}${dc("تاريخ إعداد الملف",today)}</div>`,2);
-    let fp=3;
-    pages+=page(LT[li++],"المقدمة",`${S.verse?`<div class="verse"><small>قال تعالى</small>${esc(S.verse)}</div>`:`<div class="bsm">بسم الله الرحمن الرحيم</div>`}
+    const dc=(k,v,w)=>`<div class="dc${w?" w":""}"><div class="lb">${k}</div><div class="vl">${esc(v||"....................")}</div></div>`;
+    const fr=[];
+    if(!qm){
+      fr.push({t:"المقدمة",b:`${S.verse?`<div class="verse"><small>قال تعالى</small>${esc(S.verse)}</div>`:`<div class="bsm">بسم الله الرحمن الرحيم</div>`}
       <div class="txt">${esc(introText()).split(/\n+/).map(x=>`<p>${x}</p>`).join("")}</div>
-      <div class="by">${esc(S.role)}<b>${esc(S.name)}</b></div>`,fp++);
-    if(hasVM)pages+=page(LT[li++],"الرؤية والرسالة",`${S.vision?`<div class="vm"><h3>الرؤية</h3><p>${esc(S.vision)}</p></div>`:""}${S.mission?`<div class="vm"><h3>الرسالة</h3><p>${esc(S.mission)}</p></div>`:""}`,fp++);
-    if(hasG){const tw=S.goals.reduce((a,g)=>a+(parseFloat(g.w)||0),0);
-      pages+=page(LT[li++],"الأهداف",`<div class="goals">${S.goals.map((g,k)=>`<div class="goal"><span class="gn">${k+1}</span><div class="gb"><p>${esc(g.t)}</p><div class="gm">${g.std?`<span>المعيار: <b>${esc(g.std)}</b></span>`:""}${g.w?`<span>الوزن النسبي: <b>${esc(g.w)}%</b></span>`:""}${g.res?`<span>النتيجة: <b>${esc(g.res)}</b></span>`:""}</div></div></div>`).join("")}</div>
-      <div class="gtot">${tw?`<div><span>إجمالي الوزن النسبي للأهداف</span><b>${tw}%</b></div>`:""}${S.goalRating?`<div><span>إجمالي التقدير الموزون للأهداف</span><b>${esc(S.goalRating)}</b></div>`:""}</div>`,fp++)}
+      <div class="by">${esc(S.role)}<b>${esc(S.name)}</b></div>`});
+      if(hasVM)fr.push({t:"الرؤية والرسالة",b:`${S.vision?`<div class="vm"><h3>الرؤية</h3><p>${esc(S.vision)}</p></div>`:""}${S.mission?`<div class="vm"><h3>الرسالة</h3><p>${esc(S.mission)}</p></div>`:""}`});
+      (S.pages||[]).forEach(x=>fr.push({t:x.t,b:x.kind==="art"?`<div class="art">${x.items.map(i=>`<div class="ar"><h4>${esc(i.h)}</h4>${(i.p||[]).map(q=>`<p>${esc(q)}</p>`).join("")}</div>`).join("")}</div>`
+        :`${x.lead?`<p class="lead">${esc(x.lead)}</p>`:""}<div class="nl">${x.items.map((i,k)=>`<div class="ni"><span>${k+1}</span><p>${typeof i==="string"?esc(i):`<b>${esc(i.h)}:</b> ${esc(i.p)}`}</p></div>`).join("")}</div>`}));
+      fr.push({t:"السيرة الذاتية",b:`<div class="stats3"><div class="st"><b>${evs.length}</b><span>إجمالي الشواهد</span></div><div class="st"><b>${targets.length}</b><span>عناصر موثقة</span></div><div class="st"><b>${els.length}</b><span>${NOUN()}</span></div></div>
+      <h3 class="sec">البيانات الأساسية</h3>
+      <div class="cards">${dc("الاسم",S.name,1)}${dc("المؤهل التعليمي",S.qual)}${dc("التخصص",S.spec)}${dc("عام التخرج",S.gradYear)}${dc(esc(S.subLabel),S.subject)}${dc("المسمى الوظيفي",S.jobTitle)}${dc("تاريخ المباشرة",S.startDate)}${dc("المدرسة",S.school)}${dc("إدارة التعليم",S.admin)}${dc(esc(S.bossLabel),S.principal)}${dc("البريد الإلكتروني",S.email)}</div>`});
+      if(hasG){const tw=S.goals.reduce((a,g)=>a+(parseFloat(g.w)||0),0);fr.push({t:"الأهداف",b:`<div class="goals">${S.goals.map((g,k)=>`<div class="goal"><span class="gn">${k+1}</span><div class="gb"><p>${esc(g.t)}</p><div class="gm">${g.std?`<span>المعيار: <b>${esc(g.std)}</b></span>`:""}${g.w?`<span>الوزن النسبي: <b>${esc(g.w)}%</b></span>`:""}${g.res?`<span>النتيجة: <b>${esc(g.res)}</b></span>`:""}</div></div></div>`).join("")}</div>
+      <div class="gtot">${tw?`<div><span>إجمالي الوزن النسبي للأهداف</span><b>${tw}%</b></div>`:""}${S.goalRating?`<div><span>إجمالي التقدير الموزون للأهداف</span><b>${esc(S.goalRating)}</b></div>`:""}</div>`})}
+      const fp0=3;
+      pages+=page(LT[li++],"فهرس المحتويات",`<div class="ixf">${fr.map((x,k)=>`<div><span>${esc(x.t)}</span><b>${fp0+k}</b></div>`).join("")}</div>
+      <div><div class="ix-h"><span style="width:8mm">م</span><span style="flex:1">${isFile()?"القسم":"عنصر الأداء"}</span><span class="ix-w">الوزن</span><span class="ix-c">الشواهد</span><span class="ix-p" style="font:inherit;color:inherit">الصفحة</span></div>
+      ${els.map((e,k)=>{const c=ofEl(e.id).length;return `<div class="ix-r${c?"":" off"}"><span class="ix-n">${k+1}</span><span class="ix-t">${esc(e.t)}</span><span class="ix-w">${e.w?e.w+"%":"-"}</span><span class="ix-c"><span>${c?plural(c):"لا يوجد"}</span></span><span class="ix-p">${start[e.id]||"-"}</span></div>`}).join("")}
+      <div class="ix-r"><span class="ix-n" style="background:var(--p-acc);color:var(--p-on)">✓</span><span class="ix-t">الخاتمة والاعتماد</span><span class="ix-w"></span><span class="ix-c"></span><span class="ix-p">${pn}</span></div></div>`,2);
+      fr.forEach((x,k)=>{pages+=page(LT[li++]||"•",x.t,x.b,fp0+k)});
     }
     if(qm)pages+=page(LT[li++],"باركودات الشواهد",`<div class="qgrid">${els.map((e,k)=>{const q=qrImg(linkOf(e.id));const c=ofEl(e.id).length;return `<div class="qc${q?"":" off"}"><span class="ix-n">${k+1}</span>${q||`<div class="qr none">بدون رابط</div>`}<b>${esc(e.t)}</b>${e.w?`<small>الوزن ${e.w}%</small>`:""}</div>`}).join("")}</div>`,F);
-    else pages+=page(LT[li++],"فهرس المحتويات",`<div><div class="ix-h"><span style="width:10mm">م</span><span style="flex:1">${isFile()?"القسم":"عنصر الأداء"}</span><span class="ix-w">الوزن</span><span class="ix-c">الشواهد</span><span class="ix-p" style="font:inherit;color:inherit">الصفحة</span></div>
-      ${els.map((e,k)=>{const c=ofEl(e.id).length;return `<div class="ix-r${c?"":" off"}"><span class="ix-n">${k+1}</span><span class="ix-t">${esc(e.t)}</span><span class="ix-w">${e.w?e.w+"%":"-"}</span><span class="ix-c"><span>${c?plural(c):"لا يوجد"}</span></span><span class="ix-p">${start[e.id]||"-"}</span></div>`}).join("")}
-      <div class="ix-r"><span class="ix-n" style="background:var(--p-acc);color:var(--p-on)">✓</span><span class="ix-t">الخاتمة والاعتماد</span><span class="ix-w"></span><span class="ix-c"></span><span class="ix-p">${pn}</span></div></div>`,F);
     n=F+1;
   }
   if(qm){count=targets.length}
@@ -2024,7 +2041,7 @@ function backupSheet(){
       try{const o=JSON.parse(await f.text());if(o.app!=="shawahid"||!Array.isArray(o.evs))throw 0;if(o.kind&&(o.kind==="file")!==isFile()){toast(o.kind==="file"?"هذه الشواهد لملف الإنجاز. افتحه أولا ثم استوردها":"هذه الشواهد لملفي. افتحه أولا ثم استوردها");return}if(o.s&&(o.s.base===false)!==isFile()){toast(isFile()?"هذه النسخة لملف الشواهد. افتح ملفي أولا":"هذه النسخة لملف الإنجاز. افتح ملف الإنجاز أولا");return}let n=0;
         for(const x of o.evs){if(evs.some(v=>v.id===x.id)||others.some(v=>v.id===x.id))continue;const v={id:x.id,el:x.el,cap:x.cap||"",ts:x.ts,blob:d2b(x.data),pf:P.cur};if(await dbPut(v)){evs.push(v);n++}}
         if(o.s){S=Object.assign({},DEF,o.s,{seeded:true});saveS();applyTheme()}
-        if(o.set&&typeof o.set==="object"){["intro","verse","vision","mission","qual","spec","goals","goalRating","title","role"].forEach(k=>{if(k in o.set)S[k]=o.set[k]});saveS()}
+        if(o.set&&typeof o.set==="object"){["intro","verse","vision","mission","qual","spec","goals","goalRating","title","role","pages","gradYear","startDate","email","jobTitle"].forEach(k=>{if(k in o.set)S[k]=o.set[k]});saveS()}
         if(o.links&&typeof o.links==="object"){S.links=Object.assign({},S.links,o.links);if(o.link)S.link=o.link;saveS()}
         back();renderHome();toast(o.s?"تم استرجاع "+n+" من الشواهد":o.set?"تم تحديث صفحات الملف":"تمت إضافة "+n+" من الشواهد"+(o.links?" وروابط الباركود":""))}
       catch(_){toast("الملف غير صالح. اختر ملف النسخة الاحتياطية الصحيح")}}})}

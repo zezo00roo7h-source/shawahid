@@ -275,6 +275,19 @@ img{max-width:100%}
   .ar{border-inline-start:1.6mm solid var(--p-acc);background:var(--p-tint2);border-radius:3mm;padding:3mm 5mm}
   .ar h4{margin:0 0 1mm;font-family:var(--display);font-size:12pt;color:var(--p-deep)}
   .ar p{margin:0;font-size:10.8pt;line-height:1.8;text-align:justify}
+  .fu-who{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .fu-who div{border:.45mm solid var(--p-line);border-radius:4mm;padding:4mm 6mm;display:flex;flex-direction:column;gap:1mm}
+  .fu-who span{font-size:9.5pt;color:#5B6F68;font-weight:600}
+  .fu-who b{font-size:13pt;color:var(--p-deep)}
+  .fu{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .fu-c{border:.45mm solid var(--p-line);border-radius:5mm;overflow:hidden;display:flex;flex-direction:column}
+  .fu-c h4{margin:0;background:var(--p-deep);color:#fff;font-family:var(--display);font-size:13pt;text-align:center;padding:3mm;border-bottom:1.4mm solid var(--p-acc)}
+  .fu-r{padding:3mm 5mm 0;display:flex;flex-direction:column;gap:2mm}
+  .fu-r span,.fu-l span{font-size:10.5pt;font-weight:700;color:var(--p-deep)}
+  .fu-box{height:118mm;border-radius:3mm;background:repeating-linear-gradient(to bottom,#fff 0 9.4mm,var(--p-line) 9.4mm 9.7mm);border:.3mm solid var(--p-line)}
+  .fu-l{display:flex;align-items:flex-end;gap:3mm;padding:3.5mm 5mm 0}
+  .fu-l i{flex:1;border-bottom:.4mm dotted #5B6F68;height:6mm}
+  .fu-c .fu-l:last-child{padding-bottom:5mm}
   /* index */
   .ix-h,.ix-r{display:flex;align-items:center;gap:4mm}
   .ix-h{font-size:9pt;color:#5B6F68;font-weight:600;padding-bottom:2mm;border-bottom:.6mm solid var(--p-deep)}
@@ -1656,6 +1669,7 @@ function applyTheme(){const t=THEMES[S.theme]||THEMES.green,r=document.documentE
   else{r.removeAttribute("data-theme");sc.forEach(k=>r.style.removeProperty(k))}
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t.deep)}
 applyTheme();
+function outroText(){return S.outro||(isFile()?"وفي الختام، يمثل هذا الملف توثيقا لأعمالي ومهامي خلال العام الدراسي "+S.year+"، وأسأل الله أن يجعله خالصا لوجهه الكريم، وأن يكون خطوة نحو مزيد من التطوير والإنجاز.":"وفي الختام، يمثل هذا الملف توثيقا لجهودي ومسيرتي المهنية خلال العام الدراسي "+S.year+"، تبرز شواهده مدى التزامي بتقديم تعليم متميز، وسعيي المستمر نحو التطوير والإبداع في الممارسات التربوية.\n\nفمهنة التعليم ليست مجرد وظيفة، بل رسالة سامية تتطلب الإخلاص والتفاني والعمل الدؤوب لبناء أجيال قادرة على مواجهة تحديات المستقبل. أسأل الله أن يجعل هذا العمل خالصا لوجهه الكريم، وأن يكون خطوة نحو مزيد من التقدم في مسيرتي التعليمية.")}
 function introText(){return S.intro||("الحمد لله رب العالمين، والصلاة والسلام على نبينا محمد وعلى آله وصحبه أجمعين، وبعد:\n\n"+(isFile()?"يضم هذا الملف أعمالي وإنجازاتي خلال العام الدراسي "+S.year+"، مرتبة في أقسام تبدأ بالمؤهلات والمهام وتنتهي بشهادات الشكر والتقدير. يوثق كل شاهد عملا منفذا خلال العام بتاريخه ووصفه.":"يضم هذا الملف شواهد الأداء الوظيفي للعام الدراسي "+S.year+"، مرتبة حسب عناصر تقييم الأداء الوظيفي للمعلم. يوثق كل شاهد جانبا من العمل المنفذ خلال العام داخل الصف وخارجه، ويبين أثره على تعلم الطلاب.")+"\n\nحرصت أن يكون الملف واضحا وسهل المراجعة، فلكل عنصر قسم مستقل يبدأ بصفحة فاصلة ثم شواهده بتاريخها ووصفها.\n\nأسأل الله أن يجعل هذا العمل خالصا لوجهه، "+(isFile()?"وأن ينفع به.":"وأن ينفع به أبناءنا الطلاب.")+"")}
 function qrImg(t){try{if(!t)return"";const q=new QRLib.QRCode(-1,QRLib.ECL.M);q.addData(t);q.make();const n=q.getModuleCount(),k=8,m=4,c=document.createElement("canvas");c.width=c.height=(n+m*2)*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#000";for(let r=0;r<n;r++)for(let i=0;i<n;i++)if(q.isDark(r,i))x.fillRect((i+m)*k,(r+m)*k,k,k);return `<img class="qr" src="${c.toDataURL("image/png")}" alt="">`}catch(e){return""}}
 async function logoData(file){
@@ -1768,7 +1782,7 @@ function renderHome(){
       </button>`}).join("")}
       <button class="tile add" data-a="addel">${svg(IC.plus)}<span>إضافة عنصر</span></button>
     </div>
-    <p class="ver">الإصدار 17</p>
+    <p class="ver">الإصدار 18</p>
   </div>`;
 }
 $("#home").addEventListener("click",e=>{
@@ -1857,7 +1871,7 @@ function confirmSheet(title,msg,okLabel,fn){
 function settingsSheet(){
   const f=(k,l)=>`<div class="field"><label for="s-${k}">${l}</label><input id="s-${k}" value="${esc(S[k])}" autocomplete="off"></div>`;
   openSheet(`<h3>بياناتي</h3><p>تظهر هذه البيانات في غلاف الملف وترويسة كل صفحة عند الطباعة.</p>
-   ${f("name","الاسم")}${f("role","الصفة (مثل: المعلم، الموظفة)")}${f("subject",S.subLabel)}${f("school","المدرسة")}${f("admin","إدارة التعليم")}${f("principal",S.bossLabel)}${f("title","عنوان الملف")}${f("year","العام الدراسي")}
+   ${f("name","الاسم")}${f("role","الصفة (مثل: المعلم، الموظفة)")}${f("subject",S.subLabel)}${f("school","المدرسة")}${f("admin","إدارة التعليم")}${f("principal",S.bossLabel)}${f("deputy",S.deputyLabel||(isFile()?"الوكيلة":"وكيل الشؤون التعليمية"))}${f("title","عنوان الملف")}${f("year","العام الدراسي")}
    <div class="field"><label for="s-link">رابط الملف الإلكتروني (يظهر باركود في الغلاف)</label><input id="s-link" value="${esc(S.link)}" placeholder="اختياري: رابط مجلد الشواهد" inputmode="url" dir="ltr" autocomplete="off"></div>
    <div class="field"><label>شعارات الغلاف (اختياري)</label><div class="logos">${["R","L"].map(k=>`<div class="logo-slot"><span>${k==="R"?"الشعار الأيمن":"الشعار الأيسر"}</span>${S["logo"+k]?`<img src="${S["logo"+k]}" alt="" style="background:${S["logo"+k+"l"]?(THEMES[S.theme]||THEMES.green).deep:"#fff"}"><button type="button" data-rm="${k}">إزالة</button>`:`<label for="lg-${k}">اختيار صورة</label>`}<input id="lg-${k}" data-lg="${k}" type="file" accept="image/*" hidden></div>`).join("")}</div></div>
    <div class="field"><label for="s-intro">المقدمة</label><textarea id="s-intro">${esc(introText())}</textarea></div>
@@ -1870,7 +1884,7 @@ function settingsSheet(){
     s.querySelector("#s-x").onclick=()=>back();
     s.querySelectorAll("[data-lg]").forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const r=await logoData(f);S["logo"+i.dataset.lg]=r.src;S["logo"+i.dataset.lg+"l"]=r.light;saveS();settingsSheet();toast(r.light?"شعار فاتح: سيظهر على خلفية الغلاف الملونة":"تم حفظ الشعار")}catch(e){toast("تعذر قراءة هذه الصورة. جرّب صورة أخرى للشعار")}});
     s.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{S["logo"+b.dataset.rm]="";S["logo"+b.dataset.rm+"l"]=false;saveS();settingsSheet()});
-    s.querySelector("#s-save").onclick=()=>{["name","role","subject","school","admin","principal","title","year","link","intro"].forEach(k=>S[k]=s.querySelector("#s-"+k).value.trim());saveS();back();renderHome();toast("تم حفظ البيانات")}})}
+    s.querySelector("#s-save").onclick=()=>{["name","role","subject","school","admin","principal","deputy","title","year","link","intro"].forEach(k=>S[k]=s.querySelector("#s-"+k).value.trim());saveS();back();renderHome();toast("تم حفظ البيانات")}})}
 function extraSheet(){
   const goals=(S.goals||[]).map(g=>Object.assign({},g));
   const ta=(k,l,h)=>`<div class="field"><label for="x-${k}">${l}</label><textarea id="x-${k}" style="min-height:${h}px">${esc(S[k])}</textarea></div>`;
@@ -1988,7 +2002,7 @@ function buildPrint(onlyId){
       pages+=page(LT[li++],"فهرس المحتويات",`<div class="ixf">${fr.map((x,k)=>`<div><span>${esc(x.t)}</span><b>${fp0+k}</b></div>`).join("")}</div>
       <div><div class="ix-h"><span style="width:8mm">م</span><span style="flex:1">${isFile()?"القسم":"عنصر الأداء"}</span><span class="ix-w">الوزن</span><span class="ix-c">الشواهد</span><span class="ix-p" style="font:inherit;color:inherit">الصفحة</span></div>
       ${els.map((e,k)=>{const c=ofEl(e.id).length;return `<div class="ix-r${c?"":" off"}"><span class="ix-n">${k+1}</span><span class="ix-t">${esc(e.t)}</span><span class="ix-w">${e.w?e.w+"%":"-"}</span><span class="ix-c"><span>${c?plural(c):"لا يوجد"}</span></span><span class="ix-p">${start[e.id]||"-"}</span></div>`}).join("")}
-      <div class="ix-r"><span class="ix-n" style="background:var(--p-acc);color:var(--p-on)">✓</span><span class="ix-t">الخاتمة والاعتماد</span><span class="ix-w"></span><span class="ix-c"></span><span class="ix-p">${pn}</span></div></div>`,2);
+      <div class="ix-r"><span class="ix-n" style="background:var(--p-acc);color:var(--p-on)">✓</span><span class="ix-t">متابعة التوثيق</span><span class="ix-w"></span><span class="ix-c"></span><span class="ix-p">${pn}</span></div><div class="ix-r"><span class="ix-n" style="background:var(--p-acc);color:var(--p-on)">✓</span><span class="ix-t">الخاتمة والاعتماد</span><span class="ix-w"></span><span class="ix-c"></span><span class="ix-p">${pn+1}</span></div></div>`,2);
       fr.forEach((x,k)=>{pages+=page(LT[li++]||"•",x.t,x.b,fp0+k)});
     }
     if(qm)pages+=page(LT[li++],"باركودات الشواهد",`<div class="qgrid">${els.map((e,k)=>{const q=qrImg(linkOf(e.id));const c=ofEl(e.id).length;return `<div class="qc${q?"":" off"}"><span class="ix-n">${k+1}</span>${q||`<div class="qr none">بدون رابط</div>`}<b>${esc(e.t)}</b>${e.w?`<small>الوزن ${e.w}%</small>`:""}</div>`}).join("")}</div>`,F);
@@ -2014,8 +2028,11 @@ function buildPrint(onlyId){
     for(let p=0;p<np;p++){const chunk=list.slice(p*per,p*per+per);count+=chunk.length;
       pages+=page(pad(idx),esc(e.t),`<div class="pg g${per}">${chunk.map((v,k)=>`<figure class="fg"><span class="no">شاهد ${p*per+k+1}</span><img src="${pSrc(v)}" alt=""><figcaption><span>${esc(v.cap||"شاهد "+(p*per+k+1))}</span><small>${esc(hijri(v.ts))}</small></figcaption></figure>`).join("")}</div>`,n++)}}
   if(full&&!qm){
+    const fu=k=>`<div class="fu-c"><h4>المتابعة ${k}</h4><div class="fu-r"><span>التوصيات</span><div class="fu-box"></div></div><div class="fu-l"><span>اليوم</span><i></i></div><div class="fu-l"><span>التاريخ</span><i></i></div><div class="fu-l"><span>التوقيع</span><i></i></div></div>`;
+    pages+=page("✓","متابعة التوثيق",`<div class="fu-who"><div><span>${esc(S.bossLabel)}</span><b>${esc(S.principal||"....................")}</b></div><div><span>${esc(S.deputyLabel||(isFile()?"الوكيلة":"وكيل الشؤون التعليمية"))}</span><b>${esc(S.deputy||"....................")}</b></div></div>
+      <div class="fu">${fu("الأولى")}${fu("الثانية")}</div>`,n++);
     pages+=page("✓","الخاتمة والاعتماد",`
-      <div class="txt"><p>تم بحمد الله إعداد ${esc(S.title)} للعام الدراسي ${esc(S.year)}، ويضم ${evs.length} من الشواهد موزعة على ${targets.length} من ${NOUN()}.${qm?" الشواهد كاملة متاحة إلكترونيا عبر الباركود في صفحة كل عنصر.":""}</p><p>أقر بأن جميع الشواهد الواردة في هذا الملف صحيحة، وتمثل أعمالا نفذتها خلال العام الدراسي.</p></div>
+      <div class="txt">${esc(outroText()).split(/\n+/).map(x=>`<p>${x}</p>`).join("")}<p>ويضم الملف ${evs.length} من الشواهد موزعة على ${targets.length} من ${NOUN()}، وأقر بأن جميع ما ورد فيه صحيح ويمثل أعمالا نفذتها خلال العام الدراسي.</p></div>
       <h3 class="sec">الاعتماد</h3>
       <div class="signs"><div class="sg"><div class="lb">${esc(S.role)}</div><div class="vl">${esc(S.name)}</div><div class="ln"></div><div class="lb">التوقيع</div></div>
         <div class="sg"><div class="lb">${esc(S.bossLabel)}</div><div class="vl">${esc(S.principal||"....................")}</div><div class="ln"></div><div class="lb">التوقيع</div></div></div>
@@ -2041,7 +2058,7 @@ function backupSheet(){
       try{const o=JSON.parse(await f.text());if(o.app!=="shawahid"||!Array.isArray(o.evs))throw 0;if(o.kind&&(o.kind==="file")!==isFile()){toast(o.kind==="file"?"هذه الشواهد لملف الإنجاز. افتحه أولا ثم استوردها":"هذه الشواهد لملفي. افتحه أولا ثم استوردها");return}if(o.s&&(o.s.base===false)!==isFile()){toast(isFile()?"هذه النسخة لملف الشواهد. افتح ملفي أولا":"هذه النسخة لملف الإنجاز. افتح ملف الإنجاز أولا");return}let n=0;
         for(const x of o.evs){if(evs.some(v=>v.id===x.id)||others.some(v=>v.id===x.id))continue;const v={id:x.id,el:x.el,cap:x.cap||"",ts:x.ts,blob:d2b(x.data),pf:P.cur};if(await dbPut(v)){evs.push(v);n++}}
         if(o.s){S=Object.assign({},DEF,o.s,{seeded:true});saveS();applyTheme()}
-        if(o.set&&typeof o.set==="object"){["intro","verse","vision","mission","qual","spec","goals","goalRating","title","role","pages","gradYear","startDate","email","jobTitle"].forEach(k=>{if(k in o.set)S[k]=o.set[k]});saveS()}
+        if(o.set&&typeof o.set==="object"){["intro","verse","vision","mission","qual","spec","goals","goalRating","title","role","pages","gradYear","startDate","email","jobTitle","outro","deputy","deputyLabel"].forEach(k=>{if(k in o.set)S[k]=o.set[k]});saveS()}
         if(o.links&&typeof o.links==="object"){S.links=Object.assign({},S.links,o.links);if(o.link)S.link=o.link;saveS()}
         back();renderHome();toast(o.s?"تم استرجاع "+n+" من الشواهد":o.set?"تم تحديث صفحات الملف":"تمت إضافة "+n+" من الشواهد"+(o.links?" وروابط الباركود":""))}
       catch(_){toast("الملف غير صالح. اختر ملف النسخة الاحتياطية الصحيح")}}})}

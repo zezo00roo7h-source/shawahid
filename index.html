@@ -294,10 +294,10 @@ img{max-width:100%}
   .dv-card .qr-box{background:#fff;border-radius:4mm;padding:3mm}
   /* barcode edition */
   .qr.none{display:grid;place-items:center;border:.5mm dashed #9DB3A8;border-radius:3mm;color:#8A9A93;font-size:8.5pt;text-align:center;padding:2mm;background:#fff}
-  .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
-  .qc{position:relative;border:.45mm solid var(--p-line);border-radius:4.5mm;padding:5mm 4mm 3.5mm;display:flex;flex-direction:column;align-items:center;gap:1.5mm;text-align:center}
+  .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+  .qc{position:relative;border:.45mm solid var(--p-line);border-radius:4.5mm;padding:4mm 3mm 2.5mm;display:flex;flex-direction:column;align-items:center;gap:1.5mm;text-align:center}
   .qc .ix-n{position:absolute;top:-.45mm;inset-inline-start:-.45mm;border-radius:4.5mm 0 3.5mm 0;width:9mm;height:9mm;font-size:10pt}
-  .qc .qr{width:27mm;height:27mm}
+  .qc .qr{width:30mm;height:30mm}
   .qc b{font-size:9.5pt;line-height:1.45;font-weight:600;min-height:8.5mm;display:grid;place-items:center}
   .qc small{font-size:8pt;color:#5B6F68}
   .qc.off b{color:#8A9A93}
@@ -1755,7 +1755,7 @@ function renderHome(){
       </button>`}).join("")}
       <button class="tile add" data-a="addel">${svg(IC.plus)}<span>إضافة عنصر</span></button>
     </div>
-    <p class="ver">الإصدار 15</p>
+    <p class="ver">الإصدار 16</p>
   </div>`;
 }
 $("#home").addEventListener("click",e=>{
@@ -1909,8 +1909,8 @@ function nameSheet(id){
 function printSheet(elId){
   let scope=elId!=null?"one":"all";const el=elId!=null?elById(elId):null;
   openSheet(`<h3>طباعة ${el?"شواهد العنصر":"ملف الشواهد"}</h3>
-   ${el?`<p>${esc(el.t)}: صفحة فاصلة للعنصر ثم شواهده.</p>`:`<p>المختصر: صفحة واحدة لكل عنصر فيها باركود يفتح شواهده. الكامل: كل الشواهد مطبوعة بصورها.</p>`}
-   ${el?"":`<div class="field"><label>نوع الملف</label><div class="seg" id="p-mode"><button data-v="qr" aria-pressed="${S.mode==="qr"}">مختصر بالباركود</button><button data-v="full" aria-pressed="${S.mode!=="qr"}">كامل بالصور</button></div></div>`}
+   ${el?`<p>${esc(el.t)}: صفحة فاصلة للعنصر ثم شواهده.</p>`:`<p>ملف الشواهد: الغلاف والمقدمة والفهرس وكل الشواهد بصورها، بدون باركود. ملف الباركودات: غلاف وصفحة فيها باركود كل عنصر فقط.</p>`}
+   ${el?"":`<div class="field"><label>نوع الملف</label><div class="seg" id="p-mode"><button data-v="full" aria-pressed="${S.mode!=="qr"}">ملف الشواهد بالصور</button><button data-v="qr" aria-pressed="${S.mode==="qr"}">ملف الباركودات</button></div></div>`}
    <div class="field" id="p-perbox"><label>عدد الشواهد في الصفحة</label><div class="seg" id="p-per">
      ${[[1,"شاهد واحد"],[2,"شاهدان"],[4,"أربعة شواهد"]].map(o=>`<button data-v="${o[0]}" aria-pressed="${S.per===o[0]}">${o[1]}</button>`).join("")}</div></div>
    ${el?"":`<div class="field"><label for="p-link">رابط الباركود في الغلاف (اختياري)</label><input id="p-link" value="${esc(S.link)}" placeholder="الصق رابط مجلد شواهدك الإلكتروني" inputmode="url" dir="ltr" autocomplete="off"></div>`}
@@ -1933,9 +1933,9 @@ function buildPrint(onlyId){
   const qm=full&&S.mode==="qr";
   const targets=(onlyId!=null?els.filter(e=>e.id===onlyId):els).filter(e=>ofEl(e.id).length||(qm&&linkOf(e.id)));
   if(!targets.length){$("#printRoot").innerHTML="";return 0}
-  const hasVM=!!(S.vision||S.mission),hasG=!!(S.goals&&S.goals.length);const F=4+(hasVM?1:0)+(hasG?1:0);const LT=["أ","ب","ج","د","هـ","و"];let li=0;
+  const hasVM=!!(S.vision||S.mission),hasG=!!(S.goals&&S.goals.length);const F=qm?2:4+(hasVM?1:0)+(hasG?1:0);const LT=["أ","ب","ج","د","هـ","و"];let li=0;
   let pn=full?F+1:1;const start={};
-  for(const e of targets){start[e.id]=pn;pn+=qm?1:1+Math.ceil(ofEl(e.id).length/per)}
+  if(!qm)for(const e of targets){start[e.id]=pn;pn+=1+Math.ceil(ofEl(e.id).length/per)}
   const today=hijri(Date.now());const tw=(S.title||"الملف").trim().split(/\s+/),tk=tw.length<=2?1:2;const TL=[tw.slice(0,tk).join(" "),tw.slice(tk).join(" ")];
   const foot=n=>`<div class="pf"><span>${esc(S.school)}</span><b>${n}</b><span>${esc(S.title)} ${esc(S.year)}</span></div>`;
   const head=(tag,t)=>`<div class="ph">${LAT}<div class="ph-in"><span class="tag">${tag}</span><h2>${t}</h2><div class="who">${esc(S.name)}<br>${esc(S.subject)}</div></div></div>`;
@@ -1943,21 +1943,21 @@ function buildPrint(onlyId){
   const ring=(css)=>`<i class="ring" style="${css}"></i>`;
   let pages="",count=0,n=1;
   if(full){
-    const qr=qrImg(S.link);
+    const qr=qm?qrImg(S.link):"";
     pages+=`<section class="pp cv">${LAT}
       ${ring("width:190mm;height:190mm;left:-142mm;top:52mm;border:13mm solid var(--p-acc)")}
       ${ring("width:104mm;height:104mm;left:-99mm;top:95mm;border:5mm solid var(--p-r1)")}
       ${ring("width:46mm;height:46mm;left:22mm;top:24mm;background:var(--p-r2)")}
       <div class="cv-top"><div class="cv-org">${PL.R?`<span class="lg${S.logoRl?" dk":""}"><img src="${PL.R}" alt=""></span>`:""}<div>المملكة العربية السعودية<br>وزارة التعليم<br>${esc(S.admin)}<br>${esc(S.school)}</div></div>${PL.L?`<span class="lg${S.logoLl?" dk":""}"><img src="${PL.L}" alt=""></span>`:`<div class="cv-year">${esc(S.year)}</div>`}</div>
       <div class="cv-main"><div class="cv-eye">العام الدراسي ${esc(S.year)}</div><h1${Math.max(TL[0].length,TL[1].length)>13?' class="sm"':""}>${esc(TL[0])}<span>${esc(TL[1])}</span></h1><div class="cv-bar"></div>
-        <p>${isFile()?"توثيق الأعمال والمهام والإنجازات المنفذة خلال العام الدراسي.":"توثيق أعمال المعلم وإنجازاته وفق عناصر تقييم الأداء الوظيفي لشاغلي الوظائف التعليمية."}</p></div>
+        <p>${qm?"نسخة الباركودات: امسح باركود أي عنصر بالجوال لعرض شواهده كاملة.":isFile()?"توثيق الأعمال والمهام والإنجازات المنفذة خلال العام الدراسي.":"توثيق أعمال المعلم وإنجازاته وفق عناصر تقييم الأداء الوظيفي لشاغلي الوظائف التعليمية."}</p></div>
       <div class="cv-card"><div class="info">
         <div class="full"><div class="lb">إعداد ${esc(S.role)}</div><div class="cv-name">${esc(S.name)}</div></div>
         <div><div class="lb">${esc(S.subLabel)}</div><div class="vl">${esc(S.subject||"-")}</div></div>
         <div><div class="lb">${esc(S.bossLabel)}</div><div class="vl">${esc(S.principal||"....................")}</div></div>
         </div>${qr?`<div class="qr-box">${qr}<span>امسح الباركود لفتح النسخة الإلكترونية</span></div>`:""}</div>
       <div class="cv-foot">${esc(today)}</div></section>`;
-    const dc=(k,v,w)=>`<div class="dc${w?" w":""}"><div class="lb">${k}</div><div class="vl">${esc(v||"-")}</div></div>`;
+    if(!qm){const dc=(k,v,w)=>`<div class="dc${w?" w":""}"><div class="lb">${k}</div><div class="vl">${esc(v||"-")}</div></div>`;
     pages+=page(LT[li++],"بيانات "+esc(S.role),`
       <div class="stats3"><div class="st"><b>${evs.length}</b><span>إجمالي الشواهد</span></div><div class="st"><b>${targets.length}</b><span>عناصر موثقة</span></div><div class="st"><b>${els.length}</b><span>${NOUN()}</span></div></div>
       <h3 class="sec">البيانات الأساسية</h3>
@@ -1970,19 +1970,21 @@ function buildPrint(onlyId){
     if(hasG){const tw=S.goals.reduce((a,g)=>a+(parseFloat(g.w)||0),0);
       pages+=page(LT[li++],"الأهداف",`<div class="goals">${S.goals.map((g,k)=>`<div class="goal"><span class="gn">${k+1}</span><div class="gb"><p>${esc(g.t)}</p><div class="gm">${g.std?`<span>المعيار: <b>${esc(g.std)}</b></span>`:""}${g.w?`<span>الوزن النسبي: <b>${esc(g.w)}%</b></span>`:""}${g.res?`<span>النتيجة: <b>${esc(g.res)}</b></span>`:""}</div></div></div>`).join("")}</div>
       <div class="gtot">${tw?`<div><span>إجمالي الوزن النسبي للأهداف</span><b>${tw}%</b></div>`:""}${S.goalRating?`<div><span>إجمالي التقدير الموزون للأهداف</span><b>${esc(S.goalRating)}</b></div>`:""}</div>`,fp++)}
-    if(qm)pages+=page(LT[li++],"فهرس الباركودات",`<div class="qgrid">${els.map((e,k)=>{const q=qrImg(linkOf(e.id));const c=ofEl(e.id).length;return `<div class="qc${q?"":" off"}"><span class="ix-n">${k+1}</span>${q||`<div class="qr none">بدون رابط</div>`}<b>${esc(e.t)}</b><small>${c?plural(c):"لا يوجد"}${start[e.id]?" · صفحة "+start[e.id]:""}</small></div>`}).join("")}</div>`,F);
+    }
+    if(qm)pages+=page(LT[li++],"باركودات الشواهد",`<div class="qgrid">${els.map((e,k)=>{const q=qrImg(linkOf(e.id));const c=ofEl(e.id).length;return `<div class="qc${q?"":" off"}"><span class="ix-n">${k+1}</span>${q||`<div class="qr none">بدون رابط</div>`}<b>${esc(e.t)}</b>${e.w?`<small>الوزن ${e.w}%</small>`:""}</div>`}).join("")}</div>`,F);
     else pages+=page(LT[li++],"فهرس المحتويات",`<div><div class="ix-h"><span style="width:10mm">م</span><span style="flex:1">${isFile()?"القسم":"عنصر الأداء"}</span><span class="ix-w">الوزن</span><span class="ix-c">الشواهد</span><span class="ix-p" style="font:inherit;color:inherit">الصفحة</span></div>
       ${els.map((e,k)=>{const c=ofEl(e.id).length;return `<div class="ix-r${c?"":" off"}"><span class="ix-n">${k+1}</span><span class="ix-t">${esc(e.t)}</span><span class="ix-w">${e.w?e.w+"%":"-"}</span><span class="ix-c"><span>${c?plural(c):"لا يوجد"}</span></span><span class="ix-p">${start[e.id]||"-"}</span></div>`}).join("")}
       <div class="ix-r"><span class="ix-n" style="background:var(--p-acc);color:var(--p-on)">✓</span><span class="ix-t">الخاتمة والاعتماد</span><span class="ix-w"></span><span class="ix-c"></span><span class="ix-p">${pn}</span></div></div>`,F);
     n=F+1;
   }
-  if(qm){for(const e of targets){const list=ofEl(e.id);const idx=els.findIndex(x=>x.id===e.id)+1;const qr=qrImg(linkOf(e.id));const th=list.slice(0,6);count+=Math.max(1,list.length);
+  if(qm){count=targets.length}
+  else if(false){for(const e of targets){const list=ofEl(e.id);const idx=els.findIndex(x=>x.id===e.id)+1;const qr=qrImg(linkOf(e.id));const th=list.slice(0,6);count+=Math.max(1,list.length);
     pages+=page(pad(idx),esc(e.t),`<div class="qe"><div class="qe-qr">${qr||`<div class="qr none">أضف رابط العنصر من زر الباركودات</div>`}<b>امسح الباركود</b><span>لعرض شواهد هذا العنصر كاملة</span></div>
       <div class="qe-info"><div class="qe-chips">${e.w?`<span>الوزن ${e.w}%</span>`:""}<span>${plural(list.length)}</span></div><h3 class="sec">قائمة الشواهد</h3>
       <ol>${list.slice(0,9).map((v,k)=>`<li><b>${k+1}</b>${esc(v.cap||"شاهد "+(k+1))}</li>`).join("")||"<li>الشواهد متاحة عبر الباركود</li>"}${list.length>9?`<li>وشواهد أخرى (${list.length-9})</li>`:""}</ol></div></div>
       ${th.length?`<h3 class="sec">نماذج من الشواهد</h3><div class="th t${th.length<=3?1:2}">${th.map(v=>`<img src="${pSrc(v)}" alt="">`).join("")}</div>`:""}`,n++)}}
   else for(const e of targets){const list=ofEl(e.id);const idx=els.findIndex(x=>x.id===e.id)+1;const np=Math.ceil(list.length/per);
-    {const qr=qrImg(linkOf(e.id));const caps=list.slice(0,8);
+    {const qr="";const caps=list.slice(0,8);
       pages+=`<section class="pp dv">${LAT}
         ${ring("width:150mm;height:150mm;left:-70mm;top:-60mm;border:10mm solid var(--p-r3)")}
         ${ring("width:60mm;height:60mm;left:18mm;top:150mm;background:var(--p-r4)")}
@@ -1994,7 +1996,7 @@ function buildPrint(onlyId){
         </section>`;n++}
     for(let p=0;p<np;p++){const chunk=list.slice(p*per,p*per+per);count+=chunk.length;
       pages+=page(pad(idx),esc(e.t),`<div class="pg g${per}">${chunk.map((v,k)=>`<figure class="fg"><span class="no">شاهد ${p*per+k+1}</span><img src="${pSrc(v)}" alt=""><figcaption><span>${esc(v.cap||"شاهد "+(p*per+k+1))}</span><small>${esc(hijri(v.ts))}</small></figcaption></figure>`).join("")}</div>`,n++)}}
-  if(full){
+  if(full&&!qm){
     pages+=page("✓","الخاتمة والاعتماد",`
       <div class="txt"><p>تم بحمد الله إعداد ${esc(S.title)} للعام الدراسي ${esc(S.year)}، ويضم ${evs.length} من الشواهد موزعة على ${targets.length} من ${NOUN()}.${qm?" الشواهد كاملة متاحة إلكترونيا عبر الباركود في صفحة كل عنصر.":""}</p><p>أقر بأن جميع الشواهد الواردة في هذا الملف صحيحة، وتمثل أعمالا نفذتها خلال العام الدراسي.</p></div>
       <h3 class="sec">الاعتماد</h3>
@@ -2022,8 +2024,9 @@ function backupSheet(){
       try{const o=JSON.parse(await f.text());if(o.app!=="shawahid"||!Array.isArray(o.evs))throw 0;if(o.kind&&(o.kind==="file")!==isFile()){toast(o.kind==="file"?"هذه الشواهد لملف الإنجاز. افتحه أولا ثم استوردها":"هذه الشواهد لملفي. افتحه أولا ثم استوردها");return}if(o.s&&(o.s.base===false)!==isFile()){toast(isFile()?"هذه النسخة لملف الشواهد. افتح ملفي أولا":"هذه النسخة لملف الإنجاز. افتح ملف الإنجاز أولا");return}let n=0;
         for(const x of o.evs){if(evs.some(v=>v.id===x.id)||others.some(v=>v.id===x.id))continue;const v={id:x.id,el:x.el,cap:x.cap||"",ts:x.ts,blob:d2b(x.data),pf:P.cur};if(await dbPut(v)){evs.push(v);n++}}
         if(o.s){S=Object.assign({},DEF,o.s,{seeded:true});saveS();applyTheme()}
+        if(o.set&&typeof o.set==="object"){["intro","verse","vision","mission","qual","spec","goals","goalRating","title","role"].forEach(k=>{if(k in o.set)S[k]=o.set[k]});saveS()}
         if(o.links&&typeof o.links==="object"){S.links=Object.assign({},S.links,o.links);if(o.link)S.link=o.link;saveS()}
-        back();renderHome();toast(o.s?"تم استرجاع "+n+" من الشواهد":"تمت إضافة "+n+" من الشواهد"+(o.links?" وروابط الباركود":""))}
+        back();renderHome();toast(o.s?"تم استرجاع "+n+" من الشواهد":o.set?"تم تحديث صفحات الملف":"تمت إضافة "+n+" من الشواهد"+(o.links?" وروابط الباركود":""))}
       catch(_){toast("الملف غير صالح. اختر ملف النسخة الاحتياطية الصحيح")}}})}
 
 /* ---------- start ---------- */
